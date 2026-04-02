@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
+  <title>DungeonX</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== TELA INICIAL ===== -->
+  <div id="screen-title" class="screen active">
+    <div class="title-content">
+      <div class="title-skull"></div>
+      <h1 class="game-title">DUNGEON<br><span>X</span></h1>
+      <p class="subtitle">Beta GameLOL</p>
+      <div class="title-buttons">
+        <button id="btn-new-game" class="btn-primary"> New Game</button>
+        <button id="btn-continue" class="btn-secondary" style="display:none">Continue</button>
+      </div>
+      <div class="controls-hint">
+        <p>WASD / ↑↓←→ → Mover &nbsp;|&nbsp; I → Inventário &nbsp;|&nbsp; M → Minimap &nbsp;|&nbsp; Esc → Pausa</p>
+      </div>
+    </div>
+    <div class="bg-particles" id="particles"></div>
+  </div>
+
+  <!-- ===== SELEÇÃO DE DIFICULDADE ===== -->
+  <div id="screen-difficulty" class="screen overlay-screen hidden">
+    <div class="difficulty-panel">
+      <h2>⚙️ Dificuldade</h2>
+      <p class="panel-sub">Escolha o desafio antes de começar</p>
+      <div class="difficulty-options">
+        <button class="diff-btn" data-diff="easy">
+          <span class="diff-icon">🌿</span>
+          <span class="diff-name">Fácil</span>
+          <span class="diff-desc">Inimigos mais fracos<br>Mais ouro e cura</span>
+        </button>
+        <button class="diff-btn diff-btn-selected" data-diff="normal">
+          <span class="diff-icon">⚔️</span>
+          <span class="diff-name">Normal</span>
+          <span class="diff-desc">Experiência padrão<br>Balanceada</span>
+        </button>
+        <button class="diff-btn" data-diff="hard">
+          <span class="diff-icon">💀</span>
+          <span class="diff-name">Difícil</span>
+          <span class="diff-desc">Inimigos mais fortes<br>Recompensas maiores</span>
+        </button>
+      </div>
+      <div class="diff-footer">
+        <button id="btn-diff-back" class="btn-secondary">← Voltar</button>
+        <button id="btn-diff-next" class="btn-primary">Próximo →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SELEÇÃO DE CLASSE ===== -->
+  <div id="screen-classselect" class="screen overlay-screen hidden">
+    <div class="classselect-panel">
+      <h2>🧬 Escolha sua Classe</h2>
+      <p class="panel-sub">Sua classe define como você joga</p>
+      <div class="class-options">
+        <div class="class-card" data-class="warrior">
+          <div class="class-icon">🛡️</div>
+          <div class="class-name">Guerreiro</div>
+          <div class="class-desc">Tanque resistente com alta vida e defesa</div>
+          <div class="class-stats">
+            <div class="cstat"><span>❤️ HP</span><div class="cbar"><div class="cbar-fill" style="width:90%"></div></div></div>
+            <div class="cstat"><span>⚔️ ATK</span><div class="cbar"><div class="cbar-fill" style="width:50%"></div></div></div>
+            <div class="cstat"><span>🛡️ DEF</span><div class="cbar"><div class="cbar-fill" style="width:85%"></div></div></div>
+            <div class="cstat"><span>⚡ VEL</span><div class="cbar"><div class="cbar-fill" style="width:40%"></div></div></div>
+          </div>
+          <div class="class-perks">
+            <span class="perk">+50 HP</span>
+            <span class="perk">+5 DEF</span>
+            <span class="perk">Regeneração</span>
+          </div>
+        </div>
+        <div class="class-card" data-class="mage">
+          <div class="class-icon">🔮</div>
+          <div class="class-name">Mago</div>
+          <div class="class-desc">Poderoso com alto ataque e magias</div>
+          <div class="class-stats">
+            <div class="cstat"><span>❤️ HP</span><div class="cbar"><div class="cbar-fill" style="width:50%"></div></div></div>
+            <div class="cstat"><span>⚔️ ATK</span><div class="cbar"><div class="cbar-fill" style="width:90%"></div></div></div>
+            <div class="cstat"><span>🛡️ DEF</span><div class="cbar"><div class="cbar-fill" style="width:30%"></div></div></div>
+            <div class="cstat"><span>⚡ VEL</span><div class="cbar"><div class="cbar-fill" style="width:65%"></div></div></div>
+          </div>
+          <div class="class-perks">
+            <span class="perk">+10 ATK</span>
+            <span class="perk">+25% Crítico</span>
+            <span class="perk">Explosão Arcana</span>
+          </div>
+        </div>
+        <div class="class-card" data-class="rogue">
+          <div class="class-icon">🗡️</div>
+          <div class="class-name">Assassino</div>
+          <div class="class-desc">Veloz e letal com altos críticos</div>
+          <div class="class-stats">
+            <div class="cstat"><span>❤️ HP</span><div class="cbar"><div class="cbar-fill" style="width:65%"></div></div></div>
+            <div class="cstat"><span>⚔️ ATK</span><div class="cbar"><div class="cbar-fill" style="width:70%"></div></div></div>
+            <div class="cstat"><span>🛡️ DEF</span><div class="cbar"><div class="cbar-fill" style="width:45%"></div></div></div>
+            <div class="cstat"><span>⚡ VEL</span><div class="cbar"><div class="cbar-fill" style="width:95%"></div></div></div>
+          </div>
+          <div class="class-perks">
+            <span class="perk">+8 ATK</span>
+            <span class="perk">+35% Crítico</span>
+            <span class="perk">Furtividade</span>
+          </div>
+        </div>
+      </div>
+      <div class="class-footer">
+        <button id="btn-class-back" class="btn-secondary">← Voltar</button>
+        <button id="btn-class-next" class="btn-primary">Próximo →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CRIAÇÃO DE PERSONAGEM ===== -->
+  <div id="screen-charcreate" class="screen overlay-screen hidden">
+    <div class="charcreate-panel">
+      <div class="charcreate-header">
+        <div class="charcreate-icon-wrap">
+          <div id="charcreate-preview" class="charcreate-preview">🧙</div>
+          <div class="preview-glow"></div>
+        </div>
+        <h2>Criar Personagem</h2>
+        <p class="charcreate-subtitle">Escolha seu nome e aparência</p>
+      </div>
+      <div class="charcreate-body">
+        <div class="charcreate-field">
+          <label for="char-name-input">⚔️ Nome do Aventureiro</label>
+          <input type="text" id="char-name-input" class="char-input"
+            placeholder="Ex: Kael, Lyria, Zorn..." maxlength="16"
+            spellcheck="false" autocomplete="off"/>
+          <span class="char-name-counter"><span id="name-len">0</span>/16</span>
+        </div>
+        <div class="charcreate-field">
+          <label>🎨 Aparência</label>
+          <div class="color-picker-grid" id="color-picker-grid"></div>
+        </div>
+      </div>
+      <div class="charcreate-footer">
+        <button id="btn-back-to-class" class="btn-secondary">← Voltar</button>
+        <button id="btn-start-adventure" class="btn-primary">Começar Aventura ⚔️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TELA DE JOGO ===== -->
+  <div id="screen-game" class="screen">
+    <!-- HUD superior -->
+    <div id="hud">
+      <div class="hud-left">
+        <div class="hud-portrait" id="hud-portrait">🧙</div>
+        <div class="hud-stats">
+          <div class="stat-row">
+            <span class="stat-label">HP</span>
+            <div class="bar-wrap"><div id="bar-hp" class="bar bar-hp"></div></div>
+            <span id="txt-hp" class="stat-val">100/100</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">XP</span>
+            <div class="bar-wrap"><div id="bar-xp" class="bar bar-xp"></div></div>
+            <span id="txt-xp" class="stat-val">0/100</span>
+          </div>
+          <div class="hud-inline">
+            <span>⚔️ <span id="txt-atk">5</span></span>
+            <span>🛡️ <span id="txt-def">2</span></span>
+            <span>💰 <span id="txt-gold">0</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="hud-center">
+        <div class="hud-charname" id="hud-charname">Aventureiro</div>
+        <div class="hud-classbadge" id="hud-classbadge">🛡️ Guerreiro</div>
+        <div class="hud-level">Nv <span id="txt-level">1</span></div>
+        <div class="hud-dungeon">Dungeon <span id="txt-dungeon">1</span> &nbsp;|&nbsp; Andar <span id="txt-floor">1</span></div>
+      </div>
+      <div class="hud-right">
+        <button class="hud-btn" id="btn-inventory" title="Inventário (I)">🎒</button>
+        <button class="hud-btn" id="btn-gacha-hud" title="Roleta (G)">🎰</button>
+        <button class="hud-btn" id="btn-quests-hud" title="Missões (Q)">📋</button>
+        <button class="hud-btn" id="btn-minimap-toggle" title="Minimap (M)">🗺️</button>
+        <button class="hud-btn" id="btn-save" title="Salvar">💾</button>
+        <button class="hud-btn" id="btn-pause" title="Pausar (Esc)">⏸️</button>
+      </div>
+    </div>
+
+    <!-- Barra de boss -->
+    <div id="boss-bar-container" class="hidden">
+      <div class="boss-bar-label">
+        <span id="boss-bar-name">💀 Boss</span>
+        <span id="boss-bar-hp-txt">1000/1000</span>
+      </div>
+      <div class="boss-bar-wrap">
+        <div id="boss-bar" class="boss-bar"></div>
+      </div>
+    </div>
+
+    <!-- Barra de buff temporário -->
+    <div id="buff-bar" class="hidden">
+      <span id="buff-bar-text">⚡ Buff ativo!</span>
+      <div class="buff-timer-wrap"><div id="buff-timer-bar" class="buff-timer-bar"></div></div>
+    </div>
+
+    <!-- Área principal -->
+    <div id="game-area">
+      <canvas id="game-canvas"></canvas>
+      <div id="minimap-container" class="hidden">
+        <canvas id="minimap-canvas" width="150" height="150"></canvas>
+        <div class="minimap-label">Minimap</div>
+      </div>
+      <!-- Notificação de conquista/evento -->
+      <div id="achievement-toast" class="achievement-toast hidden"></div>
+      <!-- Flash de evento especial -->
+      <div id="event-flash" class="event-flash hidden"></div>
+    </div>
+
+    <!-- Log de combate -->
+    <div id="combat-log">
+      <div id="log-content"></div>
+    </div>
+
+    <!-- ===== CONTROLES MOBILE ===== -->
+    <div id="mobile-controls">
+      <!-- D-Pad de movimento -->
+      <div class="dpad-wrap">
+        <div class="dpad">
+          <button class="dpad-btn dpad-up"    id="mb-up">▲</button>
+          <button class="dpad-btn dpad-left"  id="mb-left">◀</button>
+          <button class="dpad-btn dpad-center" id="mb-center">✦</button>
+          <button class="dpad-btn dpad-right" id="mb-right">▶</button>
+          <button class="dpad-btn dpad-down"  id="mb-down">▼</button>
+        </div>
+      </div>
+      <!-- Botões de ação -->
+      <div class="action-btns-wrap">
+        <button class="action-btn action-btn-potion" id="mb-potion" title="Poção Rápida">🧪</button>
+        <button class="action-btn action-btn-inv"    id="mb-inv"    title="Inventário">🎒</button>
+        <button class="action-btn action-btn-gacha"  id="mb-gacha"  title="Roleta">🎰</button>
+        <button class="action-btn action-btn-map"    id="mb-map"    title="Minimap">🗺️</button>
+        <button class="action-btn action-btn-pause"  id="mb-pause"  title="Pausar">⏸️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== INVENTÁRIO ===== -->
+  <div id="screen-inventory" class="screen overlay-screen hidden">
+    <div class="inv-panel">
+      <div class="inv-header">
+        <h2>🎒 Inventário</h2>
+        <button id="btn-close-inv" class="btn-close">✕</button>
+      </div>
+      <div class="inv-body">
+        <div class="inv-equipment">
+          <h3>Equipado</h3>
+          <div class="equip-slots">
+            <div class="equip-slot">
+              <div class="slot-icon">⚔️</div>
+              <div class="slot-label">Arma</div>
+              <div id="equipped-weapon" class="slot-item">—</div>
+            </div>
+            <div class="equip-slot">
+              <div class="slot-icon">🛡️</div>
+              <div class="slot-label">Armadura</div>
+              <div id="equipped-armor" class="slot-item">—</div>
+            </div>
+          </div>
+          <div class="player-stats-detail" id="stats-detail"></div>
+          <div id="set-bonus-display" class="set-bonus-display hidden"></div>
+        </div>
+        <div class="inv-items">
+          <h3>Itens (<span id="inv-count">0</span>/20)</h3>
+          <div id="inv-grid" class="inv-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LOJA GACHA ===== -->
+  <div id="screen-gacha" class="screen overlay-screen hidden">
+    <div class="gacha-panel">
+      <div class="gacha-header">
+        <div class="gacha-title-row">
+          <span class="gacha-title-icon">🎰</span>
+          <h2>Roleta do Destino</h2>
+          <button id="btn-close-gacha" class="btn-close">✕</button>
+        </div>
+        <div class="gacha-gold-row">
+          <span class="gacha-gold-label">Seu ouro:</span>
+          <span id="gacha-gold-display" class="gacha-gold-value">0 💰</span>
+        </div>
+      </div>
+
+      <!-- Máquina de roleta -->
+      <div class="gacha-machine">
+        <div class="gacha-reels-container" id="gacha-reels-container">
+          <div class="gacha-reel" id="reel-0">❓</div>
+          <div class="gacha-reel" id="reel-1">❓</div>
+          <div class="gacha-reel" id="reel-2">❓</div>
+        </div>
+        <div class="gacha-shine hidden" id="gacha-shine"></div>
+      </div>
+
+      <!-- Resultado -->
+      <div id="gacha-result" class="gacha-result hidden">
+        <div id="gacha-result-rarity" class="gacha-result-rarity"></div>
+        <div id="gacha-result-emoji" class="gacha-result-emoji"></div>
+        <div id="gacha-result-name" class="gacha-result-name"></div>
+        <div id="gacha-result-stats" class="gacha-result-stats"></div>
+      </div>
+
+      <!-- Botões de giro -->
+      <div class="gacha-buttons">
+        <div class="gacha-spin-option">
+          <button id="btn-spin-common" class="gacha-spin-btn gacha-spin-common">
+            <span class="gspin-icon">🎲</span>
+            <span class="gspin-label">Giro Comum</span>
+            <span class="gspin-cost">50 💰</span>
+          </button>
+          <div class="gacha-rates-common">
+            <span class="rate common">Comum 60%</span>
+            <span class="rate rare">Raro 30%</span>
+            <span class="rate epic">Épico 9%</span>
+            <span class="rate legendary">Lendário 1%</span>
+          </div>
+        </div>
+        <div class="gacha-spin-option">
+          <button id="btn-spin-rare" class="gacha-spin-btn gacha-spin-rare">
+            <span class="gspin-icon">💎</span>
+            <span class="gspin-label">Giro Raro</span>
+            <span class="gspin-cost">200 💰</span>
+          </button>
+          <div class="gacha-rates-rare">
+            <span class="rate common">Comum 20%</span>
+            <span class="rate rare">Raro 45%</span>
+            <span class="rate epic">Épico 30%</span>
+            <span class="rate legendary">Lendário 5%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cooldown -->
+      <div id="gacha-cooldown" class="gacha-cooldown hidden">
+        <span id="gacha-cooldown-text">⏳ Próximo giro em: <span id="gacha-cooldown-val">0s</span></span>
+      </div>
+
+      <!-- Histórico de giros -->
+      <div class="gacha-history-wrap">
+        <div class="gacha-history-label">Histórico</div>
+        <div id="gacha-history" class="gacha-history"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LOJA MERCADOR ===== -->
+  <div id="screen-shop" class="screen overlay-screen hidden">
+    <div class="shop-panel">
+      <div class="shop-header">
+        <div class="shop-icon">🏪</div>
+        <div>
+          <h2>Loja do Mercador</h2>
+          <p class="shop-gold-display">Seu ouro: <span id="shop-gold">0</span> 💰</p>
+        </div>
+        <button id="btn-close-shop" class="btn-close">✕</button>
+      </div>
+      <div class="shop-tabs">
+        <button class="shop-tab active" data-tab="buy">🛒 Comprar</button>
+        <button class="shop-tab" data-tab="sell">💰 Vender</button>
+      </div>
+      <div id="shop-buy-section" class="shop-section">
+        <div id="shop-items-grid" class="shop-grid"></div>
+      </div>
+      <div id="shop-sell-section" class="shop-section hidden">
+        <div id="shop-sell-grid" class="shop-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MISSÕES ===== -->
+  <div id="screen-quests" class="screen overlay-screen hidden">
+    <div class="quests-panel">
+      <div class="quests-header">
+        <h2>📋 Missões</h2>
+        <button id="btn-close-quests" class="btn-close">✕</button>
+      </div>
+      <div id="quests-list" class="quests-list"></div>
+    </div>
+  </div>
+
+  <!-- ===== CONQUISTAS ===== -->
+  <div id="screen-achievements" class="screen overlay-screen hidden">
+    <div class="achievements-panel">
+      <div class="achievements-header">
+        <h2>🏆 Conquistas</h2>
+        <button id="btn-close-achievements" class="btn-close">✕</button>
+      </div>
+      <div id="achievements-list" class="achievements-list"></div>
+    </div>
+  </div>
+
+  <!-- ===== PAINEL DE EVENTO ESPECIAL ===== -->
+  <div id="screen-event" class="screen overlay-screen hidden">
+    <div class="event-panel">
+      <div class="event-icon-wrap">
+        <div id="event-panel-icon" class="event-panel-icon">⚡</div>
+      </div>
+      <h2 id="event-panel-title">Evento Especial!</h2>
+      <p id="event-panel-desc"></p>
+      <button id="btn-event-ok" class="btn-primary">Aceitar Destino</button>
+    </div>
+  </div>
+
+  <!-- ===== MENU DE PAUSA ===== -->
+  <div id="screen-pause" class="screen overlay-screen hidden">
+    <div class="pause-panel">
+      <div class="pause-header">
+        <div class="pause-icon">⏸️</div>
+        <h2>PAUSADO</h2>
+        <div class="pause-char-info">
+          <span id="pause-char-name">Aventureiro</span>
+          <span id="pause-char-level">Nível 1</span>
+        </div>
+      </div>
+      <div class="pause-buttons">
+        <button id="btn-resume" class="pause-btn pause-btn-primary">
+          <span class="pbtn-icon">▶️</span> Continuar
+        </button>
+        <button id="btn-pause-inventory" class="pause-btn">
+          <span class="pbtn-icon">🎒</span> Inventário
+        </button>
+        <button id="btn-pause-gacha" class="pause-btn">
+          <span class="pbtn-icon">🎰</span> Roleta
+        </button>
+        <button id="btn-pause-quests" class="pause-btn">
+          <span class="pbtn-icon">📋</span> Missões
+        </button>
+        <button id="btn-pause-achievements" class="pause-btn">
+          <span class="pbtn-icon">🏆</span> Conquistas
+        </button>
+        <button id="btn-pause-minimap" class="pause-btn">
+          <span class="pbtn-icon">🗺️</span> Minimap
+        </button>
+        <button id="btn-pause-save" class="pause-btn">
+          <span class="pbtn-icon">💾</span> Salvar Jogo
+        </button>
+        <button id="btn-pause-menu" class="pause-btn pause-btn-danger">
+          <span class="pbtn-icon">🏠</span> Menu Principal
+        </button>
+      </div>
+      <div class="pause-hint">Esc para continuar</div>
+    </div>
+  </div>
+
+  <!-- ===== LEVEL UP ===== -->
+  <div id="screen-levelup" class="screen overlay-screen hidden">
+    <div class="levelup-panel">
+      <div class="levelup-stars">
+        <span class="lv-star">⭐</span>
+        <span class="lv-star lv-star-center">✨</span>
+        <span class="lv-star">⭐</span>
+      </div>
+      <div class="levelup-badge">
+        <span class="levelup-num" id="levelup-num">2</span>
+      </div>
+      <h2>LEVEL UP!</h2>
+      <p id="levelup-msg"></p>
+      <button id="btn-ok-levelup" class="btn-primary">Continuar</button>
+    </div>
+  </div>
+
+  <!-- ===== PRÓXIMA DUNGEON ===== -->
+  <div id="screen-nextdungeon" class="screen overlay-screen hidden">
+    <div class="nextdungeon-panel">
+      <div class="nd-icon-wrap">
+        <div class="nd-icon">🚪</div>
+      </div>
+      <h2>Saída encontrada!</h2>
+      <p id="nd-msg"></p>
+      <button id="btn-next-floor" class="btn-primary">⬇️ Próximo Andar</button>
+    </div>
+  </div>
+
+  <!-- ===== GAME OVER ===== -->
+  <div id="screen-gameover" class="screen overlay-screen hidden">
+    <div class="gameover-panel">
+      <div class="go-skull">💀</div>
+      <h2>GAME OVER</h2>
+      <p id="go-msg"></p>
+      <div class="go-stats" id="go-stats"></div>
+      <button id="btn-restart" class="btn-primary">🔄 Recomeçar</button>
+      <button id="btn-go-menu" class="btn-secondary">🏠 Menu</button>
+    </div>
+  </div>
+
+  <!-- Item tooltip -->
+  <div id="item-tooltip" class="hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
